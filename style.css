@@ -4,6 +4,7 @@
   color-scheme: light;
   font-family: "Noto Sans KR", Arial, sans-serif;
   --canvas: #e7edf6;
+  --stadium-base: #0e192d;
   --surface: #fff;
   --raised: #f0f5ff;
   --line: #dce5f1;
@@ -43,6 +44,10 @@ button { cursor: pointer; }
 .sections button[aria-current] { background: #205bc5; border-color: #205bc5; color: #fff; }
 
 /* The masthead, tabs and hero share one image on the home view. */
+body:has(.hero:not([hidden])) { background-color: var(--stadium-base); }
+body:has(.hero:not([hidden])) .footer { background: var(--stadium-base); border-color: #ffffff26; }
+body:has(.hero:not([hidden])) .footer-inner,
+body:has(.hero:not([hidden])) #content > .empty { color: #c0cfe4; }
 .site-top:has(.hero:not([hidden])) {
   position: relative;
   isolation: isolate;
@@ -55,7 +60,7 @@ button { cursor: pointer; }
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(180deg, #0d1728e6, #0d17287a 19%, transparent 38%),
-    linear-gradient(0deg, #0e192d 1%, #101823ee 17%, #0d1c3449 56%, #12254319 78%),
+    linear-gradient(0deg, var(--stadium-base) 1%, #101823ee 17%, #0d1c3449 56%, #12254319 78%),
     linear-gradient(90deg, #0d1728c7, #0d172855 37%, transparent 70%);
 }
 .site-top:has(.hero:not([hidden])) .masthead { background: transparent; border-color: #aecbf23d; }
