@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101823">
+<title>The Blue Dock · Everton FC</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<div class="site-top">
+<header class="masthead"><div class="masthead-inner">
+  <a class="brand" href="./" aria-label="The Blue Dock 홈">
+    <span class="brand-mark" aria-hidden="true">E</span>
+    <span>THE BLUE <b>DOCK</b></span>
+  </a>
+  <span id="update-time" class="update" role="status">소식 불러오는 중</span>
+</div></header>
+  <nav class="sections" aria-label="소식 분류">
+    <button type="button" data-view="all" aria-current="page">홈</button>
+    <button type="button" data-view="fixtures">경기</button>
+    <button type="button" data-view="squad">선수단</button>
+    <button type="button" data-view="news">뉴스</button>
+    <button type="button" data-view="transfers">이적</button>
+    <button type="button" data-view="fans">팬 반응</button>
+    <button type="button" data-view="podcasts">팟캐스트</button>
+  </nav>
+  <section class="hero dispatch" id="dispatch" aria-labelledby="hero-title">
+    <div class="hero-frame"><div class="hero-text">
+      <h1 id="hero-title" aria-label="The Blue Dock">
+        <svg class="hero-wordmark" viewBox="0 0 4934 1078" aria-hidden="true" focusable="false">
+          <!-- Barlow Condensed outlines with custom tower-shaped cutouts in B, D and o. -->
+          <g transform="translate(0 1056) scale(1 -1.50)" fill="currentColor" fill-rule="evenodd">
+          <path transform="translate(0)" d="M464 688V570Q464 565 460.5 561.5Q457 558 452 558H328Q323 558 323 553V12Q323 7 319.5 3.5Q316 0 311 0H169Q164 0 160.5 3.5Q157 7 157 12V553Q157 558 152 558H33Q28 558 24.5 561.5Q21 565 21 570V688Q21 693 24.5 696.5Q28 700 33 700H452Q457 700 460.5 696.5Q464 693 464 688Z"/>
+          <path transform="translate(462)" d="M428 349V12Q428 7 424.5 3.5Q421 0 416 0H274Q269 0 265.5 3.5Q262 7 262 12V338Q262 383 230 383Q213 383 204.0 371.0Q195 359 195 337V12Q195 7 191.5 3.5Q188 0 183 0H41Q36 0 32.5 3.5Q29 7 29 12V688Q29 693 32.5 696.5Q36 700 41 700H183Q188 700 191.5 696.5Q195 693 195 688V485Q195 483 197 483Q201 483 205 489Q235 525 289 525Q360 525 394.0 479.0Q428 433 428 349Z"/>
+          <path transform="translate(894)" d="M413 213H195Q190 213 190 208V178Q190 158 199.5 146.0Q209 134 225 134Q239 134 248.0 144.0Q257 154 260 169Q261 180 273 180L411 172Q416 172 419.5 168.5Q423 165 422 159Q413 -8 225 -8Q130 -8 77.0 37.5Q24 83 24 165V352Q24 430 77.5 477.5Q131 525 225 525Q319 525 372.0 478.0Q425 431 425 352V225Q425 220 421.5 216.5Q418 213 413 213ZM190 339V308Q190 303 195 303H254Q259 303 259 308V339Q259 358 249.5 370.5Q240 383 225 383Q209 383 199.5 371.0Q190 359 190 339Z"/>
+          <path transform="translate(1494)" d="M249 0H47Q42 0 38.5 3.5Q35 7 35 12V688Q35 693 38.5 696.5Q42 700 47 700H223Q327 700 386.5 651.5Q446 603 446 506Q446 410 383 365Q378 362 382 359Q458 303 458 195Q458 101 399.0 50.5Q340 0 249 0ZM184 412V520L243 604L302 520V412ZM182 116V247L246 340L310 247V116Z"/>
+          <path transform="translate(1948)" d="M27 12V688Q27 693 30.5 696.5Q34 700 39 700H181Q186 700 189.5 696.5Q193 693 193 688V12Q193 7 189.5 3.5Q186 0 181 0H39Q34 0 30.5 3.5Q27 7 27 12Z"/>
+          <path transform="translate(2144)" d="M272 517H414Q419 517 422.5 513.5Q426 510 426 505V12Q426 7 422.5 3.5Q419 0 414 0H272Q267 0 263.5 3.5Q260 7 260 12V25Q260 28 258.0 28.5Q256 29 254 26Q239 7 217.5 -0.5Q196 -8 167 -8Q107 -8 67.0 29.0Q27 66 27 143V505Q27 510 30.5 513.5Q34 517 39 517H181Q186 517 189.5 513.5Q193 510 193 505V180Q193 135 225 135Q242 135 251.0 147.0Q260 159 260 181V505Q260 510 263.5 513.5Q267 517 272 517Z"/>
+          <path transform="translate(2576)" d="M413 213H195Q190 213 190 208V178Q190 158 199.5 146.0Q209 134 225 134Q239 134 248.0 144.0Q257 154 260 169Q261 180 273 180L411 172Q416 172 419.5 168.5Q423 165 422 159Q413 -8 225 -8Q130 -8 77.0 37.5Q24 83 24 165V352Q24 430 77.5 477.5Q131 525 225 525Q319 525 372.0 478.0Q425 431 425 352V225Q425 220 421.5 216.5Q418 213 413 213ZM190 339V308Q190 303 195 303H254Q259 303 259 308V339Q259 358 249.5 370.5Q240 383 225 383Q209 383 199.5 371.0Q190 359 190 339Z"/>
+          <path transform="translate(3176)" d="M35 12V688Q35 693 38.5 696.5Q42 700 47 700H238Q334 700 392.0 646.0Q450 592 450 503V197Q450 108 392.0 54.0Q334 0 238 0H47Q42 0 38.5 3.5Q35 7 35 12ZM179 111V486L244 594L309 486V111Z"/>
+          <path transform="translate(3633)" d="M24 165V352Q24 430 77.5 477.5Q131 525 226 525Q321 525 374.5 478.0Q428 431 428 352V165Q428 84 375.0 38.0Q322 -8 226 -8Q130 -8 77.0 38.0Q24 84 24 165ZM168 109V322L226 422L284 322V109Z"/>
+          <path transform="translate(4062)" d="M24 165V352Q24 430 77.5 477.5Q131 525 225 525Q319 525 372.0 478.0Q425 431 425 355V333Q425 328 421.5 324.5Q418 321 413 321L271 315Q259 315 259 327V342Q259 359 249.5 371.0Q240 383 225 383Q209 383 199.5 371.0Q190 359 190 339V178Q190 158 199.5 146.0Q209 134 225 134Q240 134 249.5 146.0Q259 158 259 176V191Q259 196 262.5 199.5Q266 203 271 203L413 202Q418 202 421.5 198.5Q425 195 425 190V163Q425 82 372.5 37.0Q320 -8 225 -8Q130 -8 77.0 37.5Q24 83 24 165Z"/>
+          <path transform="translate(4484)" d="M29 12V688Q29 693 32.5 696.5Q36 700 41 700H183Q188 700 191.5 696.5Q195 693 195 688V382Q195 378 197.0 377.5Q199 377 201 380L268 508Q273 517 282 517H428Q435 517 437.5 513.5Q440 510 436 503L325 324Q323 320 324 317L446 14Q447 12 447 8Q447 0 437 0H291Q281 0 278 10L223 181Q222 185 220.0 185.0Q218 185 216 182L197 147Q195 143 195 141V12Q195 7 191.5 3.5Q188 0 183 0H41Q36 0 32.5 3.5Q29 7 29 12Z"/>
+          </g>
+        </svg>
+      </h1>
+      <p class="hero-tagline" lang="en">Everton matches, news and fan voices.</p>
+      <a class="hero-link" href="#content">최신 소식 보기</a>
+    </div>
+    <div class="photo-text" lang="en">
+      <span>HILL DICKINSON STADIUM</span>
+      <span class="stadium-address">Regent Road, Liverpool L3 0BW, UK</span>
+    </div></div>
+  </section>
+</div>
+<main class="shell">
+  <div id="content" aria-live="polite"><p class="empty">소식을 불러오는 중이에요.</p></div>
+</main>
+<dialog id="player-dialog" aria-labelledby="player-title">
+  <form method="dialog" class="player-close"><button autofocus aria-label="선수 정보 닫기">×</button></form>
+  <div id="player-details"></div>
+</dialog>
+<footer class="footer"><div class="footer-inner">
+  <span>에버튼 팬이 보는 개인 대시보드 · 경기 데이터 ESPN</span>
+  <a href="https://store.evertonfc.com/en/everton-hill-dickinson-stadium-reflection-print-unframed-a2/p-133350888258583123+z-96-3461111639" target="_blank" rel="noopener">경기장 이미지 · Everton 공식 스토어</a>
+</div></footer>
+</body>
+</html>
