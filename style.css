@@ -246,8 +246,4 @@ button { cursor: pointer; }
 .standings-table .everton-row { background: #233c59; color: #e1efff; }
 .standings-table tbody tr:last-child > * { border-bottom: 0; }
 
-.masthead-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-#feed-language { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); padding: 5px 9px; font-size: 13px; }
-#feed-language:hover { border-color: var(--accent); }
-#content:not(.show-english) .feed-english, .show-english .feed-korean { display: none; }
 .episode-summary { color: var(--muted); font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }

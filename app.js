@@ -90,26 +90,8 @@ function matchCard(match, next, small = false) {
     ${external(match.url,match.completed?'경기 기록':'경기 정보','match-link')}`;
 }
 function localized(item, field) {
-  const original = esc(item[field]);
-  const translated = esc(item.ko?.[field]);
-  return translated && translated !== original
-    ? `<span class="feed-english" lang="en">${original}</span><span class="feed-korean" lang="ko">${translated}</span>`
-    : `<span lang="en">${original}</span>`;
+  return item.ko?.[field] ? esc(item.ko[field]) : `<span lang="en">${esc(item[field])}</span>`;
 }
-const languageButton = $('feed-language');
-function setFeedLanguage(korean) {
-  $('content').classList.toggle('show-english', !korean);
-  languageButton.setAttribute('aria-pressed', String(korean));
-  languageButton.textContent = korean ? '한국어' : '원문';
-}
-let preferredLanguage = 'ko';
-try { preferredLanguage = localStorage.getItem('everton-feed-language') || 'ko'; } catch {}
-setFeedLanguage(preferredLanguage === 'ko');
-languageButton.addEventListener('click', () => {
-  const korean = languageButton.getAttribute('aria-pressed') !== 'true';
-  setFeedLanguage(korean);
-  try { localStorage.setItem('everton-feed-language', korean ? 'ko' : 'en'); } catch {}
-});
 
 function article(item, transfer, showSummary = true) {
   const label = transfer && item.transfer ?
