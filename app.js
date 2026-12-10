@@ -24,7 +24,7 @@ const koTeam = new Map(Object.entries({
   'West Ham United':'웨스트햄','Wolverhampton Wanderers':'울버햄프턴','Burnley':'번리',
   'Coventry City':'코번트리 시티','Ipswich Town':'입스위치 타운'
 }));
-const views = ['all','fixtures','squad','news','transfers','fans','podcasts'];
+const views = ['all','fixtures','squad','news','transfers','fans','podcasts','history','chants'];
 let view = 'all';
 let provider = 'all';
 let feed;
@@ -305,10 +305,92 @@ document.addEventListener('error', event => {
   if (event.target.matches?.('.squad-picture,.team-badge')) event.target.hidden = true;
 }, true);
 
+const heritageSources = {
+  club: ['Everton FC · 구단 역사','https://www.evertonfc.com/club/history'],
+  honours: ['Everton FC · 구단 우승 기록','https://www.evertonfc.com/club/history/club-honours'],
+  goodison: ['Everton FC · Goodison Park 기록','https://www.evertonfc.com/club/goodison-park-1878-2025'],
+  dean: ['Everton FC · Dixie Dean','https://www.evertonfc.com/club/history/players-and-managers/everton-giants/dixie-dean'],
+  kendall: ['Everton FC · Howard Kendall','https://www.evertonfc.com/club/history/players-and-managers/managers/howard-kendall'],
+  royle: ['Everton FC · Joe Royle','https://www.evertonfc.com/club/history/players-and-managers/managers/joe-royle'],
+  fa: ['The FA · FA컵 역대 우승팀','https://www.thefa.com/competitions/thefacup/fa-cup-finals'],
+  stadium: ['Premier League · Hill Dickinson Stadium','https://www.premierleague.com/en/clubs/11/everton/stadium'],
+};
+
+const leagueTitles = ['1890–91','1914–15','1927–28','1931–32','1938–39','1962–63','1969–70','1984–85','1986–87'];
+const faTitles = ['1905–06','1932–33','1965–66','1983–84','1994–95'];
+const charityShields = ['1928','1932','1963','1970','1984','1985','1986 (공동)','1987','1995'];
+
+const milestones = [
+  [1878,'1878','구단의 시작','리버풀의 St Domingo’s 교회 공동체에서 출발한 팀이 이듬해 Everton이라는 이름을 쓰기 시작했어요.','club'],
+  [1888,'1888','풋볼 리그 창립','에버튼은 잉글랜드 풋볼 리그의 12개 창립 구단 중 하나였어요.','club'],
+  [1892,'1892','Goodison Park로 이전','Anfield를 떠나 Goodison Park에 자리 잡았어요. 이곳은 이후 130년 넘게 남자 1군의 홈이었어요.','goodison'],
+  [1928,'1927–28','Dixie Dean의 리그 60골','Dixie Dean이 한 시즌 리그 60골을 기록하며 에버튼의 1부 리그 우승을 이끌었어요.','dean'],
+  [1954,'1954','1부 리그 복귀','1953–54시즌을 마치고 1부 리그로 돌아왔어요.','club'],
+  [1966,'1966','두 골 차를 뒤집은 FA컵 결승','Sheffield Wednesday에 0–2로 뒤지다 3–2로 역전해 FA컵을 들어 올렸어요.','fa'],
+  [1985,'1985','리그와 유럽 대회 동시 우승','Howard Kendall 감독 체제에서 1부 리그와 유러피언 컵위너스컵을 제패했어요. 유럽 대회 결승에서는 Rapid Wien을 3–1로 이겼어요.','kendall'],
+  [1995,'1995','Joe Royle의 FA컵 우승','FA컵 결승에서 Manchester United를 1–0으로 꺾었어요. Paul Rideout이 결승골을 넣었어요.','royle'],
+  [2025,'2025','Goodison에서 Hill Dickinson으로','5월 18일 Southampton전은 남자 1군의 Goodison Park 마지막 홈 경기였어요. 2025–26시즌부터 남자 1군은 Hill Dickinson Stadium에서 홈 경기를 치러요.','goodison','stadium'],
+];
+const trophyPoints = [
+  ...leagueTitles.map((season,index)=>[Number(season.slice(0,4))+1,season,'1부 리그 우승',`에버튼의 통산 ${index+1}번째 잉글랜드 1부 리그 우승이에요.`,'honours']),
+  ...faTitles.map((season,index)=>[Number(season.slice(0,4))+1,season,'FA컵 우승',`에버튼의 통산 ${index+1}번째 FA컵 우승이에요.`,'fa']),
+  [1985,'1984–85','유러피언 컵위너스컵 우승','결승에서 Rapid Wien을 3–1로 이겼어요.','kendall'],
+];
+const historyPoints = [...milestones,...trophyPoints].sort((a,b)=>a[0]-b[0]);
+const heritageLinks = keys => keys.map(key=>external(heritageSources[key][1],esc(heritageSources[key][0]))).join('');
+
+function timelineDetail(point) {
+  const [,date,title,text,...keys] = point;
+  return `<p class="history-year">${esc(date)}</p><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="heritage-links">${heritageLinks(keys)}</div>`;
+}
+function historyPage() {
+  const honours = [
+    ['잉글랜드 1부 리그',leagueTitles],['FA컵',faTitles],
+    ['유러피언 컵위너스컵',['1984–85']],['FA 채리티 실드',charityShields]
+  ];
+  return `<div class="stack">
+    <section class="panel heritage-panel">
+      <header class="panel-heading"><h2>구단 역사</h2>${external(heritageSources.club[1],'구단 공식 역사','heritage-source')}</header>
+      <p class="source-note">1878년 창단부터 새 홈구장까지. 연표의 포인트를 누르면 사건과 출처를 볼 수 있어요.</p>
+      <div class="history-key"><span>주요 사건</span><span>우승</span></div>
+      <div class="history-scroll" tabindex="0" role="region" aria-label="가로로 넘겨 보는 에버튼 연표">
+        <ol class="history-track">${historyPoints.map((point,index)=>`<li><button type="button" class="history-point${trophyPoints.includes(point)?' trophy-point':''}" data-history-point="${index}" aria-pressed="${index===0}"><span>${esc(point[1])}</span><b>${esc(point[2])}</b></button></li>`).join('')}</ol>
+      </div>
+      <div id="history-detail" class="history-detail" aria-live="polite">${timelineDetail(historyPoints[0])}</div>
+    </section>
+    <section class="panel"><div class="panel-heading"><h2>남자 1군 우승 기록</h2></div>
+      <div class="honours-grid">${honours.map(([name,years])=>`<article class="honour-card"><h3>${esc(name)}</h3><strong>${years.length}회</strong><p>${years.map(esc).join(' · ')}</p></article>`).join('')}</div>
+      <div class="heritage-links">${heritageLinks(['honours','fa','kendall'])}</div>
+    </section>
+    <section class="panel"><div class="panel-heading"><h2>에버튼의 주요 사건</h2></div><ol class="milestone-list">${milestones.map(point=>`<li>${timelineDetail(point)}</li>`).join('')}</ol></section>
+  </div>`;
+}
+
+const chantRecordings = [
+  ['Spirit of the Blues','구단 이름을 외치고 에버튼을 향한 자부심을 노래하는 응원곡이에요.','Everton, Everton, Everton',
+    'spirit-of-the-blues/1606227209?i=1606227214','AudioPreview126/v4/4c/cb/59/4ccb5969-4f42-3ca2-129a-5d7693fd5a13/mzaf_9377053742658394792.plus.aac.p.m4a'],
+  ["It's a Grand Old Team",'오랜 팀의 역사와 팬의 애정을 노래하는 관중석 응원가예요.',"It's a grand old team to play for",
+    'grand-old-team/307141472?i=307141747','AudioPreview115/v4/4e/26/ba/4e26baec-68b7-c5b8-3a80-e262ae53809f/mzaf_15086933501145977955.plus.aac.p.m4a'],
+  ['Here We Go','The Everton Army 명의로 발매된 응원 음원이에요. 짧은 구절을 반복해 함께 따라 부르기 쉬워요.','Here we go, here we go, here we go',
+    'here-we-go/202117218?i=202117263','AudioPreview221/v4/aa/11/41/aa114122-e31b-fcc3-b919-b528ec1d1630/mzaf_1182381805949039580.plus.aac.p.m4a'],
+  ['Everton, Everton, Everton','팀 이름만 반복해서 외치는 관중석 구호예요. 팬 녹음 버전으로 리듬을 들어볼 수 있어요.','Everton! Everton! Everton!',
+    'everton-everton-everton/1883325693?i=1883325695','AudioPreview211/v4/02/28/1c/02281cbc-d824-c085-d838-e57dd3de21d6/mzaf_1086566241336942455.plus.aac.p.m4a'],
+  ['Z-Cars','선수 입장 때 들리는 에버튼의 상징적인 연주곡이에요.','',
+    'theme-from-z-cars-everton-mix/1606227209?i=1606227210','AudioPreview116/v4/3e/85/64/3e8564e3-847d-3b24-3711-49a3f7d7db3c/mzaf_5283931101979709615.plus.aac.p.m4a'],
+];
+function chantsPage() {
+  return panel('응원가', `<p class="source-note">짧은 가사 구절과 음원 미리듣기를 모았어요.</p><div class="chant-grid">${chantRecordings.map(([title,description,lyric,apple,preview])=>
+    `<article class="pod-card chant-card"><h3 lang="en">${esc(title)}</h3><p>${esc(description)}</p>
+    ${lyric?`<blockquote lang="en">${esc(lyric)}</blockquote>`:'<p class="source-note">가사 없는 연주곡</p>'}
+    <div class="pod-actions"><button type="button" data-audio="https://audio-ssl.itunes.apple.com/itunes-assets/${esc(preview)}">미리듣기</button>
+    ${external('https://music.apple.com/gb/album/'+apple,'Apple Music')}${external('https://www.youtube.com/results?search_query='+encodeURIComponent('Everton '+title),'YouTube에서 찾기')}</div><div class="player"></div></article>`
+  ).join('')}</div>`);
+}
+
 function render() {
-  if (!feed) return;
+  if (!feed && view !== 'history' && view !== 'chants') return;
   const pages = {all:()=>`<div class="stack"><div class="layout home-overview">${newsPanel(true)}${matchRail()}</div><div class="secondary-grid">${transferPanel(true)}${fanPanel(true)}</div>${standingsPanel()}${podcastPanel(true)}</div>`,
-    fixtures, squad:squadPage, news:()=>newsPanel(false),transfers:()=>transferPanel(false),fans:()=>fanPanel(false),podcasts:()=>podcastPanel(false)};
+    fixtures, squad:squadPage, news:()=>newsPanel(false),transfers:()=>transferPanel(false),fans:()=>fanPanel(false),podcasts:()=>podcastPanel(false),history:historyPage,chants:chantsPage};
   $('content').innerHTML = pages[view]();
 }
 function navigate(next) {
@@ -327,6 +409,13 @@ document.addEventListener('click', event => {
   if (tab) {
     navigate(tab.dataset.view || tab.dataset.go);
     if (tab.dataset.go) document.querySelector('[aria-current=page]')?.focus();
+    return;
+  }
+  const historyPoint = event.target.closest('[data-history-point]');
+  if (historyPoint) {
+    document.querySelector('.history-point[aria-pressed="true"]')?.setAttribute('aria-pressed','false');
+    historyPoint.setAttribute('aria-pressed','true');
+    $('history-detail').innerHTML = timelineDetail(historyPoints[Number(historyPoint.dataset.historyPoint)]);
     return;
   }
   const player = event.target.closest('[data-player]');
@@ -350,7 +439,7 @@ document.addEventListener('click', event => {
     audio.src = url;
     audio.preload = 'none';
     panel.querySelector('.player').append(audio);
-    audio.addEventListener('error',()=>{ play.textContent='Apple Podcasts에서 듣기'; play.disabled=true; });
+    audio.addEventListener('error',()=>{ play.textContent='음원을 재생할 수 없어요'; play.disabled=true; });
   }
   for (const other of document.querySelectorAll('audio')) if (other !== audio) other.pause();
   audio.play().catch(()=>{});
@@ -365,5 +454,5 @@ fetch('./feed.json',{cache:'no-store'}).then(result=>{
   render();
 }).catch(()=>{
   $('update-time').textContent = '소식을 불러오지 못했어요';
-  $('content').innerHTML = '<p class="empty">잠시 후 다시 열어 주세요.</p>';
+  if (view !== 'history' && view !== 'chants') $('content').innerHTML = '<p class="empty">잠시 후 다시 열어 주세요.</p>';
 });
