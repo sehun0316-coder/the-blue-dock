@@ -89,12 +89,34 @@ function matchCard(match, next, small = false) {
     <small>${dateLabel(match.at, !match.timeKnown)} · KST${match.timeKnown?'':' · 킥오프 미정'}${match.ground?' · '+esc(match.ground):''}</small>
     ${external(match.url,match.completed?'경기 기록':'경기 정보','match-link')}`;
 }
+function localized(item, field) {
+  const original = esc(item[field]);
+  const translated = esc(item.ko?.[field]);
+  return translated && translated !== original
+    ? `<span class="feed-english" lang="en">${original}</span><span class="feed-korean" lang="ko">${translated}</span>`
+    : `<span lang="en">${original}</span>`;
+}
+const languageButton = $('feed-language');
+function setFeedLanguage(korean) {
+  $('content').classList.toggle('show-english', !korean);
+  languageButton.setAttribute('aria-pressed', String(korean));
+  languageButton.textContent = korean ? '한국어' : '원문';
+}
+let preferredLanguage = 'ko';
+try { preferredLanguage = localStorage.getItem('everton-feed-language') || 'ko'; } catch {}
+setFeedLanguage(preferredLanguage === 'ko');
+languageButton.addEventListener('click', () => {
+  const korean = languageButton.getAttribute('aria-pressed') !== 'true';
+  setFeedLanguage(korean);
+  try { localStorage.setItem('everton-feed-language', korean ? 'ko' : 'en'); } catch {}
+});
+
 function article(item, transfer, showSummary = true) {
   const label = transfer && item.transfer ?
     `<span class="pill ${item.transfer === '공식 발표'?'official':item.transfer === '루머·관측'?'rumour':''}">${esc(item.transfer)}</span>` : '';
   return `<article class="feed-item"><div class="meta"><span>${esc(item.source)}</span><time datetime="${esc(item.date)}">${dateLabel(item.date, true)}</time>
     ${fresh(item)?'<span class="pill new">NEW</span>':''}${label}</div>
-    <h3>${external(item.url,esc(item.title))}</h3>${showSummary && item.summary ? `<p>${esc(item.summary)}</p>` : ''}</article>`;
+    <h3>${external(item.url,localized(item,'title'))}</h3>${showSummary && item.summary ? `<p>${localized(item,'summary')}</p>` : ''}</article>`;
 }
 function panel(title, body, next = '') {
   return `<section class="panel"><div class="panel-heading"><h2>${title}</h2>${next ? `<button type="button" data-go="${next}">더 보기</button>`:''}</div>${body}</section>`;
@@ -131,11 +153,12 @@ function duration(value) {
 function podCard(pod) {
   const [lead,...more] = pod.episodes;
   return `<article class="pod-card"><header><h3>${external(pod.url,esc(pod.name))}</h3>${pod.official?'<span class="pill official">구단 공식</span>':''}</header>
-    <p class="episode-title">${external(lead.url,esc(lead.title))}</p>
+    <p class="episode-title">${external(lead.url,localized(lead,'title'))}</p>
+    ${lead.summary ? `<p class="episode-summary">${localized(lead,'summary')}</p>` : ''}
     <div class="meta"><time datetime="${esc(lead.date)}">${dateLabel(lead.date,true)}</time><span>${esc(duration(lead.duration))}</span></div>
     <div class="pod-actions">${href(lead.audio)?`<button type="button" data-audio="${esc(href(lead.audio))}">바로 듣기</button>`:''}${external(pod.url,'Apple Podcasts')}</div>
     <div class="player"></div>
-    ${more.length?`<details><summary>이전 에피소드</summary>${more.map(item=>`<p>${external(item.url,esc(item.title))}</p>`).join('')}</details>`:''}</article>`;
+    ${more.length?`<details><summary>이전 에피소드</summary>${more.map(item=>`<p>${external(item.url,localized(item,'title'))}</p>${item.summary ? `<p class="episode-summary">${localized(item,'summary')}</p>` : ''}`).join('')}</details>`:''}</article>`;
 }
 function podcastPanel(home) {
   const found = pods.map(source).filter(pod=>pod.episodes?.length);
