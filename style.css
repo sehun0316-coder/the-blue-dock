@@ -3,11 +3,11 @@
 :root {
   color-scheme: light;
   font-family: "Noto Sans KR", Arial, sans-serif;
-  --canvas: #e7edf6;
   --stadium-base: #0e192d;
-  --surface: #fff;
-  --raised: #f0f5ff;
-  --line: #dce5f1;
+  --canvas: var(--stadium-base);
+  --surface: #dce6f3;
+  --raised: #e6eef9;
+  --line: #c5d2e4;
   --ink: #172a46;
   --muted: #526681;
   --blue: #1455b5;
@@ -28,15 +28,15 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
 [hidden] { display: none !important; }
 
-.masthead, .footer { background: var(--surface); border-color: var(--line); }
+.masthead { background: var(--stadium-base); border-color: #ffffff26; }
 .masthead-inner, .footer-inner, .sections, #content, .hero-frame { width: min(1180px, calc(100% - 56px)); margin-inline: auto; }
 .masthead { border-bottom: 1px solid var(--line); }
 .masthead-inner, .footer-inner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .masthead-inner { justify-content: space-between; min-height: 67px; padding: 10px 0; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font: 700 24px/1 "Barlow Condensed", Arial, sans-serif; letter-spacing: .065em; }
-.brand b { color: var(--blue); }
+.brand { display: flex; align-items: center; gap: 10px; color: #f4f8ff; font: 700 24px/1 "Barlow Condensed", Arial, sans-serif; letter-spacing: .065em; }
+.brand b { color: #a8ccff; }
 .brand-mark { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 7px; background: #e7f0ff; border: 1px solid #aac9f7; color: #164fa6; font-size: 21px; }
-.update { color: var(--muted); font-size: 13px; }
+.update { color: #c0cfe4; font-size: 13px; }
 .shell { margin-bottom: 42px; }
 .sections { display: flex; gap: 5px; overflow: auto; scrollbar-width: thin; padding: 7px; margin-block: 8px 5px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: 0 4px 16px #15376212; }
 .sections button { flex: none; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--muted); padding: 8px 13px; font-size: 14px; font-weight: 700; }
@@ -44,10 +44,8 @@ button { cursor: pointer; }
 .sections button[aria-current] { background: #205bc5; border-color: #205bc5; color: #fff; }
 
 /* The masthead, tabs and hero share one image on the home view. */
-body.home-view { background-color: var(--stadium-base); }
-body.home-view .footer { background: var(--stadium-base); border-color: #ffffff26; }
-body.home-view .footer-inner,
-body.home-view #content > .empty { color: #c0cfe4; }
+.footer { background: var(--stadium-base); border-color: #ffffff26; }
+#content > .empty { color: #c0cfe4; }
 .home-view .site-top {
   position: relative;
   isolation: isolate;
@@ -143,7 +141,7 @@ body.home-view #content > .empty { color: #c0cfe4; }
 .lineup-credit a, .fan-link { color: var(--blue); font-weight: 700; }
 
 .pod-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
-.pod-card { min-width: 0; padding: 15px; border: 1px solid var(--line); border-radius: 13px; background: #f8fbff; }
+.pod-card { min-width: 0; padding: 15px; border: 1px solid var(--line); border-radius: 13px; background: var(--raised); }
 .pod-card header { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
 .pod-card h3 { margin: 0; font: 700 24px/1.1 "Barlow Condensed", Arial, sans-serif; }
 .pod-card details { margin-top: 8px; color: var(--blue); font-size: 13px; }
@@ -156,7 +154,7 @@ body.home-view #content > .empty { color: #c0cfe4; }
 .fixture-list { display: grid; gap: 8px; }
 .fixture-list .match-card { background: var(--raised); }
 .footer { border-top: 1px solid var(--line); }
-.footer-inner { padding: 15px 0; font-size: 12px; color: var(--muted); }
+.footer-inner { padding: 15px 0; font-size: 12px; color: #c0cfe4; }
 
 @media(max-width: 850px) {
   .masthead-inner, .footer-inner, .sections, #content, .hero-frame { width: calc(100% - 36px); }
@@ -187,14 +185,16 @@ body.home-view #content > .empty { color: #c0cfe4; }
   .panel { padding: 13px; }
 }
 
-.squad-page { padding-top: 18px; }
+.squad-page { padding-top: 18px; color: #edf4ff; }
 .squad-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 20px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
 .squad-heading h1 { font-size: clamp(26px, 5vw, 38px); margin: 0; }
-.squad-heading p { margin: 4px 0 0; color: var(--muted); }
-.squad-heading a, .squad-detail-head a, .squad-source { color: var(--blue); font-size: 13px; }
+.squad-heading p { margin: 4px 0 0; color: #c0cfe4; }
+.squad-heading a { color: #a8ccff; }
+.squad-detail-head a, .squad-source { color: var(--blue); font-size: 13px; }
 .squad-group { margin-top: 25px; }
 .squad-group h2 { margin: 0 0 10px; font-size: 17px; }
-.squad-group h2 span { color: var(--muted); font-size: 13px; padding-left: 4px; }
+.squad-group h2 span { color: #c0cfe4; font-size: 13px; padding-left: 4px; }
+.squad-page > .empty { color: #c0cfe4; }
 .squad-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
 .squad-card { width: 100%; height: 100%; display: flex; flex-direction: column; text-align: left; padding: 0; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 11px; overflow: hidden; }
 .squad-card:hover { border-color: var(--accent); background: var(--raised); }
@@ -233,9 +233,9 @@ body.home-view #content > .empty { color: #c0cfe4; }
 .match-team { display: grid; justify-items: center; gap: 5px; min-width: 0; }
 .team-badge { object-fit: contain; flex: none; }
 .match-team .team-badge { width: 28px; height: 28px; }
-.match-card[data-result="win"] { --outcome: #187458; --outcome-bg: #e8f7f0; }
-.match-card[data-result="draw"] { --outcome: #85560e; --outcome-bg: #fff4e0; }
-.match-card[data-result="loss"] { --outcome: #a13f58; --outcome-bg: #fff0f4; }
+.match-card[data-result="win"] { --outcome: #187458; --outcome-bg: #dcece8; }
+.match-card[data-result="draw"] { --outcome: #85560e; --outcome-bg: #efe9dd; }
+.match-card[data-result="loss"] { --outcome: #a13f58; --outcome-bg: #efdee6; }
 .match-card[data-result]:not([data-result=""]) {
   border-inline-start: 3px solid var(--outcome);
   background: linear-gradient(110deg,var(--outcome-bg),var(--surface) 85%);

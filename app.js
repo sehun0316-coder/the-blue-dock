@@ -172,9 +172,15 @@ function lineupRows(players, formation) {
   return grouped.reverse().map(row=>row.sort((a,b)=>position(a.role)-position(b.role)));
 }
 
+function playerPhoto(player) {
+  if (/^portraits\/[a-f0-9-]{36}\.webp$/.test(player.photoLocal || '')) return './'+player.photoLocal;
+  const url = href(player.photo);
+  return url && new URL(url).hostname === 'images.gc.evertonfcservices.co.uk' ? url : '';
+}
+
 function lineupPlayer(player) {
-  const photo = href(player.photo);
-  const portrait = photo && new URL(photo).hostname === 'images.gc.evertonfcservices.co.uk' ?
+  const photo = playerPhoto(player);
+  const portrait = photo ?
     `<img class="player-picture" src="${esc(photo)}" alt="" loading="lazy" width="46" height="46">` : '';
   return `<li class="lineup-player" title="${esc(player.name)}" aria-label="${esc(player.name+ ' '+player.number)}">
     <span class="player-avatar"><span aria-hidden="true">${esc(player.number || '–')}</span>${portrait}</span>
@@ -224,7 +230,7 @@ const positionName = value => positions.get(value) || '포지션 미확인';
 const clubSquadUrl = 'https://www.evertonfc.com/teams/men';
 
 function squadPortrait(player, lazy = true) {
-  const url = href(player.photo);
+  const url = playerPhoto(player);
   return `<span class="squad-portrait" aria-hidden="true"><span>${esc(player.number || 'E')}</span>${
     url ? `<img class="squad-picture" src="${esc(url)}" alt="" ${lazy?'loading="lazy"':''}>` : ''
   }</span>`;
