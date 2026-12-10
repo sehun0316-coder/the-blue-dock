@@ -3,7 +3,7 @@
 :root {
   color-scheme: light;
   font-family: "Noto Sans KR", Arial, sans-serif;
-  --canvas: #f3f6fc;
+  --canvas: #e7edf6;
   --surface: #fff;
   --raised: #f0f5ff;
   --line: #dce5f1;
@@ -55,7 +55,7 @@ button { cursor: pointer; }
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(180deg, #0d1728e6, #0d17287a 19%, transparent 38%),
-    linear-gradient(0deg, #101d36 1%, #101823e8 15%, #10182331 55%, transparent 76%),
+    linear-gradient(0deg, #0e192d 1%, #101823ee 17%, #0d1c3449 56%, #12254319 78%),
     linear-gradient(90deg, #0d1728c7, #0d172855 37%, transparent 70%);
 }
 .site-top:has(.hero:not([hidden])) .masthead { background: transparent; border-color: #aecbf23d; }
