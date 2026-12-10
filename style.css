@@ -285,3 +285,12 @@ body:not(.home-view) .site-top { min-height: clamp(235px, 29vw, 385px); }
 .milestone-list li { padding: 12px 0; border-top: 1px solid var(--line); }
 .chant-card p { font-size: 14px; line-height: 1.55; }
 .chant-card blockquote { margin: 14px 0; padding: 8px 12px; background: #d6e4f7; border-left: 3px solid var(--accent); font-weight: 700; }
+
+.fixture-grid { align-items: stretch; grid-auto-rows: 1fr; }
+.feed-item.has-news-thumbnail { display: grid; grid-template-columns: minmax(0,1fr) clamp(72px, 13vw, 108px); gap: 13px; align-items: start; }
+.feed-copy { min-width: 0; }
+.news-thumbnail { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; background: var(--raised); }
+.history-chapters { display: grid; gap: 0; }
+.history-chapter { border-top: 1px solid var(--line); padding: 16px 0; }
+.history-chapter h3 { margin: 4px 0 9px; font-size: clamp(17px, 2vw, 21px); }
+.history-chapter p { margin: 7px 0; line-height: 1.65; max-width: 86ch; }

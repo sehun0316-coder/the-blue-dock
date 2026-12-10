@@ -93,18 +93,20 @@ function localized(item, field) {
   return item.ko?.[field] ? esc(item.ko[field]) : `<span lang="en">${esc(item[field])}</span>`;
 }
 
-function article(item, transfer, showSummary = true) {
+function article(item, transfer, showSummary = true, showThumbnail = false) {
   const label = transfer && item.transfer ?
     `<span class="pill ${item.transfer === '공식 발표'?'official':item.transfer === '루머·관측'?'rumour':''}">${esc(item.transfer)}</span>` : '';
-  return `<article class="feed-item"><div class="meta"><span>${esc(item.source)}</span><time datetime="${esc(item.date)}">${dateLabel(item.date, true)}</time>
+  const thumb = showThumbnail && href(item.thumbnail);
+  return `<article class="feed-item${thumb ? ' has-news-thumbnail' : ''}"><div class="feed-copy"><div class="meta"><span>${esc(item.source)}</span><time datetime="${esc(item.date)}">${dateLabel(item.date, true)}</time>
     ${fresh(item)?'<span class="pill new">NEW</span>':''}${label}</div>
-    <h3>${external(item.url,localized(item,'title'))}</h3>${showSummary && item.summary && item.summaryQuality !== 'omit' ? `<p>${localized(item,'summary')}</p>` : ''}</article>`;
+    <h3>${external(item.url,localized(item,'title'))}</h3>${showSummary && item.summary && item.summaryQuality !== 'omit' ? `<p>${localized(item,'summary')}</p>` : ''}</div>
+    ${thumb ? `<img class="news-thumbnail" src="${esc(thumb)}" loading="lazy" alt="" width="108" height="70">` : ''}</article>`;
 }
 function panel(title, body, next = '') {
   return `<section class="panel"><div class="panel-heading"><h2>${title}</h2>${next ? `<button type="button" data-go="${next}">더 보기</button>`:''}</div>${body}</section>`;
 }
-function articleList(items, max, transfer = false, compact = false, leadSummary = false) {
-  return items.length ? items.slice(0,max).map((item,index)=>article(item,transfer,!compact || (leadSummary && index === 0))).join('') :
+function articleList(items, max, transfer = false, compact = false, leadSummary = false, showThumbnails = false) {
+  return items.length ? items.slice(0,max).map((item,index)=>article(item,transfer,!compact || (leadSummary && index === 0),showThumbnails)).join('') :
     '<p class="empty">현재 확인된 소식이 없어요.</p>';
 }
 function newsPanel(home) {
@@ -112,7 +114,7 @@ function newsPanel(home) {
     ...(provider !== 'club' || home ? [...source('echo'),...source('bbc')]:[])]));
   const filters = home ? '' : '<div class="filters" aria-label="뉴스 출처">' +
     [['all','전체'],['club','구단 공식'],['media','현지 매체']].map(([key,label])=>`<button type="button" data-provider="${key}" aria-pressed="${provider===key}">${label}</button>`).join('')+'</div>';
-  return panel('최신 뉴스',filters+articleList(items,home?6:35,false,home,true),home?'news':'');
+  return panel('최신 뉴스',filters+articleList(items,home?6:35,false,home,true,true),home?'news':'');
 }
 function transferPanel(home) {
   const items = sorted(unique(['official','echo','bbc','toffeeweb','grandoldteam'].flatMap(source).filter(item=>item.transfer)));
@@ -303,6 +305,10 @@ function openPlayer(button) {
 $('player-dialog').addEventListener('close', () => playerOpener?.focus());
 document.addEventListener('error', event => {
   if (event.target.matches?.('.squad-picture,.team-badge')) event.target.hidden = true;
+  if (event.target.matches?.('.news-thumbnail')) {
+    event.target.closest('.feed-item').classList.remove('has-news-thumbnail');
+    event.target.remove();
+  }
 }, true);
 
 const heritageSources = {
@@ -314,6 +320,11 @@ const heritageSources = {
   royle: ['Everton FC · Joe Royle','https://www.evertonfc.com/club/history/players-and-managers/managers/joe-royle'],
   fa: ['The FA · FA컵 역대 우승팀','https://www.thefa.com/competitions/thefacup/fa-cup-finals'],
   stadium: ['Premier League · Hill Dickinson Stadium','https://www.premierleague.com/en/clubs/11/everton/stadium'],
+  catterick: ['Everton FC · Harry Catterick','https://www.evertonfc.com/club/history/players-and-managers/managers/harry-catterick'],
+  moyes: ['Everton FC · David Moyes','https://www.evertonfc.com/club/history/players-and-managers/managers/david-moyes'],
+  wiki: ['Wikipedia · 에버튼 구단 역사','https://en.wikipedia.org/wiki/History_of_Everton_F.C.'],
+  bbcEurope: ['BBC Sport · Villarreal전','https://news.bbc.co.uk/sport2/hi/football/europe/4171224.stm'],
+  bbcFinal: ['BBC Sport · 2009년 FA컵 결승','https://news.bbc.co.uk/sport2/hi/football/fa_cup/7939980.stm'],
 };
 
 const leagueTitles = ['1890–91','1914–15','1927–28','1931–32','1938–39','1962–63','1969–70','1984–85','1986–87'];
@@ -331,6 +342,40 @@ const milestones = [
   [1995,'1995','Joe Royle의 FA컵 우승','FA컵 결승에서 Manchester United를 1–0으로 꺾었어요. Paul Rideout이 결승골을 넣었어요.','royle'],
   [2025,'2025','Goodison에서 Hill Dickinson으로','5월 18일 Southampton전은 남자 1군의 Goodison Park 마지막 홈 경기였어요. 2025–26시즌부터 남자 1군은 Hill Dickinson Stadium에서 홈 경기를 치러요.','goodison','stadium'],
 ];
+const historyChapters = [
+  ['1878–1905','교회 팀에서 풋볼 리그 창립 구단으로',[
+    '에버튼은 1878년 리버풀 St Domingo’s 교회 공동체에서 결성됐어요. 이듬해 지역 이름인 Everton을 팀명으로 채택했고, 1884년부터 Anfield를 홈으로 썼어요. 1888년에는 잉글랜드 풋볼 리그를 출범시킨 12개 팀에 이름을 올렸고, 1890–91시즌에 첫 리그 우승을 차지했어요.',
+    'Anfield의 임대 문제를 둘러싼 갈등 끝에 에버튼은 1892년 Goodison Park로 옮겼어요. 에버튼이 떠난 Anfield를 홈으로 쓰기 위해 Liverpool FC가 결성되면서, 훗날 머지사이드 더비가 될 두 구단의 역사가 갈라졌어요.'
+  ],['club','goodison','wiki']],
+  ['1906–1939','FA컵 첫 우승과 Dixie Dean의 60골',[
+    '에버튼은 1906년 Newcastle United를 1–0으로 꺾어 처음으로 FA컵을 들어 올렸어요. 제1차 세계대전으로 리그가 중단되기 직전인 1914–15시즌에는 두 번째 리그 우승을 차지했어요.',
+    '1927–28시즌에는 Dixie Dean이 리그 39경기에서 60골을 넣어 팀을 우승으로 이끌었어요. 이후 2부로 강등되기도 했지만 1930–31시즌에 곧바로 승격했고, 복귀 첫해인 1931–32시즌에 다시 1부 정상에 올랐어요. 1933년 FA컵과 제2차 세계대전 전 마지막 시즌인 1938–39시즌 리그 우승도 이 시기 기록이에요.'
+  ],['dean','fa','wiki']],
+  ['1946–1960','전후 재건과 1부 복귀',[
+    '제2차 세계대전으로 정규 리그가 중단된 뒤, 전쟁 전 우승팀을 그대로 이어가기는 어려웠어요. 1950–51시즌에 2부로 내려갔고, 1953–54시즌 마지막 경기에서 Oldham Athletic을 4–0으로 이겨 승격을 확정했어요. 이때의 복귀가 이후 장기간 1부에 머문 역사의 출발점이에요.'
+  ],['club','wiki']],
+  ['1961–1980','Harry Catterick과 중원의 Holy Trinity',[
+    'Harry Catterick이 지휘한 에버튼은 1962–63시즌 리그에서 우승했어요. 1966년 FA컵 결승에서는 Sheffield Wednesday에 두 골을 먼저 내줬지만, Mike Trebilcock이 두 골로 따라붙고 Derek Temple이 결승골을 넣어 3–2로 뒤집었어요.',
+    'Alan Ball, Howard Kendall, Colin Harvey는 중원에서 호흡을 맞추며 ‘Holy Trinity’로 불렸어요. 세 선수가 활약한 에버튼은 1969–70시즌 다시 리그 정상에 올랐어요. 이후 1970년대에는 1977년 리그컵 결승에 진출해 Aston Villa와 두 번의 재경기까지 치렀어요.'
+  ],['catterick','fa','wiki']],
+  ['1981–1987','Howard Kendall 체제의 전성기',[
+    '선수 시절 중원의 핵심이었던 Howard Kendall이 감독으로 돌아온 뒤, 에버튼은 1984년 Watford를 2–0으로 꺾고 FA컵에서 우승했어요. 다음 시즌에는 잉글랜드 리그와 유러피언 컵위너스컵을 동시에 제패했어요. 유럽 대회 준결승에서는 Goodison Park에서 Bayern Munich을 3–1로 이겼고, 결승에서는 Rapid Wien에 같은 점수로 승리했어요.',
+    '1985년 헤이젤 참사 뒤 잉글랜드 구단의 유럽 대회 참가가 금지되면서, 에버튼은 리그 우승으로 얻었어야 할 유러피언컵 출전 기회를 잃었어요. 국내에서는 1985–86시즌 리그와 FA컵에서 모두 준우승한 뒤 1986–87시즌 리그에서 다시 우승했어요.'
+  ],['kendall','fa','wiki']],
+  ['1988–2001','프리미어리그 출범과 1995년 FA컵',[
+    '에버튼은 1992년 출범한 프리미어리그의 첫 시즌에 참가했어요. 1993–94시즌 최종전에서는 Wimbledon에 0–2로 뒤지다 3–2로 역전해 1부 잔류에 성공했어요.',
+    '이듬해 Joe Royle이 이끈 에버튼은 1995년 FA컵 결승에서 Manchester United를 1–0으로 이겼어요. Paul Rideout의 결승골과 Neville Southall의 선방이 우승을 지켰어요. 수비와 압박을 앞세운 당시 팀은 ‘Dogs of War’라는 별명으로 불렸어요.'
+  ],['royle','fa','wiki']],
+  ['2002–2013','David Moyes, Wayne Rooney와 유럽 무대 도전',[
+    '2002년 David Moyes가 감독으로 부임한 해, 16세 Wayne Rooney가 Arsenal전에서 결승골을 넣으며 이름을 알렸어요. Rooney가 떠난 뒤에도 에버튼은 2004–05시즌 프리미어리그를 4위로 마쳐 챔피언스리그 예선에 진출했어요. 본선 진출권을 두고 만난 Villarreal에는 패했어요.',
+    'Moyes 체제의 에버튼은 2009년 FA컵 결승에 진출했어요. Louis Saha가 일찍 선제골을 넣었지만 Chelsea에 1–2로 역전패하며 준우승했어요.'
+  ],['moyes','bbcEurope','bbcFinal','wiki']],
+  ['2013–2025','상위권 도전에서 잔류 경쟁을 거쳐 새 홈으로',[
+    'Roberto Martínez의 첫 시즌인 2013–14시즌에는 승점 72점으로 5위를 기록했어요. 이후 성적의 기복과 감독 교체가 이어졌고, 2022–23시즌에는 최종전에서 Bournemouth를 1–0으로 이겨 잔류를 확정했어요. 당시 결승골은 Abdoulaye Doucouré가 넣었어요.',
+    'David Moyes가 2025년 1월 복귀했고, 5월 18일 남자 1군은 Southampton을 상대로 마지막 Goodison Park 홈 경기를 치렀어요. 2025–26시즌부터 남자 1군은 리버풀 부두의 Hill Dickinson Stadium으로 홈을 옮겼어요.'
+  ],['moyes','goodison','stadium','wiki']],
+];
+
 const trophyPoints = [
   ...leagueTitles.map((season,index)=>[Number(season.slice(0,4))+1,season,'1부 리그 우승',`에버튼의 통산 ${index+1}번째 잉글랜드 1부 리그 우승이에요.`,'honours']),
   ...faTitles.map((season,index)=>[Number(season.slice(0,4))+1,season,'FA컵 우승',`에버튼의 통산 ${index+1}번째 FA컵 우승이에요.`,'fa']),
@@ -361,6 +406,12 @@ function historyPage() {
     <section class="panel"><div class="panel-heading"><h2>남자 1군 우승 기록</h2></div>
       <div class="honours-grid">${honours.map(([name,years])=>`<article class="honour-card"><h3>${esc(name)}</h3><strong>${years.length}회</strong><p>${years.map(esc).join(' · ')}</p></article>`).join('')}</div>
       <div class="heritage-links">${heritageLinks(['honours','fa','kendall'])}</div>
+    </section>
+    <section class="panel"><div class="panel-heading"><h2>시대별로 읽는 에버튼</h2></div>
+      <div class="history-chapters">${historyChapters.map(([years,title,paragraphs,keys])=>`<article class="history-chapter">
+        <p class="history-year">${esc(years)}</p><h3>${esc(title)}</h3>
+        ${paragraphs.map(paragraph=>`<p>${esc(paragraph)}</p>`).join('')}
+        <div class="heritage-links">${heritageLinks(keys)}</div></article>`).join('')}</div>
     </section>
     <section class="panel"><div class="panel-heading"><h2>에버튼의 주요 사건</h2></div><ol class="milestone-list">${milestones.map(point=>`<li>${timelineDetail(point)}</li>`).join('')}</ol></section>
   </div>`;
