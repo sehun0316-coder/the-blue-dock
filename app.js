@@ -24,7 +24,7 @@ const koTeam = new Map(Object.entries({
   'West Ham United':'웨스트햄','Wolverhampton Wanderers':'울버햄프턴','Burnley':'번리',
   'Coventry City':'코번트리 시티','Ipswich Town':'입스위치 타운'
 }));
-const views = ['all','fixtures','squad','news','transfers','fans','podcasts','history','chants'];
+const views = ['all','fixtures','squad','news','transfers','fans','podcasts','history','chants','grounds','sources'];
 let view = 'all';
 let provider = 'all';
 let feed;
@@ -486,10 +486,61 @@ function chantsPage() {
   ).join('')}</div>`);
 }
 
+function groundsPage() {
+  const grounds = [
+    ['Hill Dickinson Stadium','현재 남자 1군 홈 · 2025–26시즌부터',
+      '리버풀 워터프런트의 Bramley-Moore Dock에 자리 잡은 홈구장이에요. 경기일 교통편과 입장 안내는 구단 안내에서 확인할 수 있어요.',
+      historyPhotos['2013–2025'][1],heritageSources.stadium[1],'프리미어리그 구장 안내',
+      'https://www.evertonfc.com/fans/matchday/travel-hub'],
+    ['Goodison Park','남자 1군의 옛 홈 · 1892–2025',
+      '에버튼이 130년 넘게 남자 1군 홈으로 사용한 구장이에요. 2025년 5월 Southampton전이 이곳에서 열린 남자 1군의 마지막 홈 경기였어요.',
+      historyPhotos['2013–2025'][0],heritageSources.goodison[1],'구디슨 파크 공식 기록',
+      'https://www.evertonfc.com/tours/goodison-park']
+  ];
+  return panel('구장', `<div class="ground-grid">${grounds.map(([name,period,details,photo,sourceUrl,sourceLabel,visitUrl])=>`
+    <article class="ground-card"><h3 lang="en">${esc(name)}</h3><p class="history-year">${esc(period)}</p>
+      ${historyFigure(photo)}<p>${esc(details)}</p>
+      <div class="heritage-links">${external(sourceUrl,esc(sourceLabel))}
+      ${external(visitUrl,'구단 방문 안내')}
+      ${external('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name+', Liverpool'),'지도에서 보기')}</div>
+    </article>`).join('')}</div>`);
+}
+
+const newsSources = [
+  ['경기·선수단',[
+    ['경기 결과 · ESPN','https://www.espn.com/soccer/team/results/_/id/368/everton','recent'],
+    ['예정 경기 · ESPN','https://www.espn.com/soccer/team/fixtures/_/id/368/everton','upcoming'],
+    ['프리미어리그 순위 · ESPN','https://www.espn.com/soccer/standings/_/league/eng.1','standings'],
+    ['에버튼 공식 선수단','https://www.evertonfc.com/teams/men','squad']
+  ]],
+  ['뉴스·팬 매체',[
+    ['Everton FC','https://www.evertonfc.com/news','official'],
+    ['BBC Sport','https://www.bbc.com/sport/football/teams/everton','bbc'],
+    ['Liverpool Echo','https://www.liverpoolecho.co.uk/all-about/everton-fc/','echo'],
+    ['ToffeeWeb','https://www.toffeeweb.com/','toffeeweb'],
+    ['GrandOldTeam','https://www.grandoldteam.com/','grandoldteam']
+  ]],
+  ['팟캐스트', [
+    ['The Blue Room','https://podcasts.apple.com/gb/podcast/id1172351002','blueroom'],
+    ['Royal Blue','https://podcasts.apple.com/gb/podcast/id1109062967','royalblue'],
+    ['Toffee TV','https://podcasts.apple.com/gb/podcast/id1476626321','toffeetv'],
+    ['Evertonia','https://podcasts.apple.com/gb/podcast/id1608478467','evertonia'],
+    ['The Official Everton Podcast','https://podcasts.apple.com/gb/podcast/id1313509882','clubpod']
+  ]]
+];
+const feedStatusLabels = {ok:'갱신 완료',partial:'일부 갱신',stale:'이전 자료 표시',unavailable:'수집 지연'};
+function sourcesPage() {
+  return panel('소식 출처', `<p class="source-note">매일 오전 7시 23분(한국시간) 갱신 예정${feed ? ' · 마지막 갱신 '+dateLabel(feed.updated)+' KST' : ''}</p>
+    <div class="source-grid">${newsSources.map(([title,entries])=>`<section class="source-card"><h3>${esc(title)}</h3><ul>
+      ${entries.map(([name,url,key])=>`<li>${external(url,esc(name))}<span class="pill${feed?.status?.[key]==='ok'?' official':''}">${esc(feedStatusLabels[feed?.status?.[key]] || '미확인')}</span></li>`).join('')}
+    </ul></section>`).join('')}</div>`);
+}
+const independentViews = new Set(['history','chants','grounds','sources']);
+
 function render() {
-  if (!feed && view !== 'history' && view !== 'chants') return;
+  if (!feed && !independentViews.has(view)) return;
   const pages = {all:()=>`<div class="stack"><div class="layout home-overview">${newsPanel(true)}${matchRail()}</div><div class="secondary-grid">${transferPanel(true)}${fanPanel(true)}</div>${standingsPanel()}${podcastPanel(true)}</div>`,
-    fixtures, squad:squadPage, news:()=>newsPanel(false),transfers:()=>transferPanel(false),fans:()=>fanPanel(false),podcasts:()=>podcastPanel(false),history:historyPage,chants:chantsPage};
+    fixtures, squad:squadPage, news:()=>newsPanel(false),transfers:()=>transferPanel(false),fans:()=>fanPanel(false),podcasts:()=>podcastPanel(false),history:historyPage,chants:chantsPage,grounds:groundsPage,sources:sourcesPage};
   $('content').innerHTML = pages[view]();
 }
 function navigate(next) {
@@ -553,5 +604,5 @@ fetch('./feed.json',{cache:'no-store'}).then(result=>{
   render();
 }).catch(()=>{
   $('update-time').textContent = '소식을 불러오지 못했어요';
-  if (view !== 'history' && view !== 'chants') $('content').innerHTML = '<p class="empty">잠시 후 다시 열어 주세요.</p>';
+  if (!independentViews.has(view)) $('content').innerHTML = '<p class="empty">잠시 후 다시 열어 주세요.</p>';
 });

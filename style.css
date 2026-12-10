@@ -38,8 +38,8 @@ button { cursor: pointer; }
 .brand-mark { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 7px; background: #e7f0ff; border: 1px solid #aac9f7; color: #164fa6; font-size: 21px; }
 .update { color: #c0cfe4; font-size: 13px; }
 .shell { margin-bottom: 42px; }
-.sections { display: flex; gap: 5px; overflow: auto; scrollbar-width: thin; padding: 7px; margin-block: 8px 5px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: 0 4px 16px #15376212; }
-.sections button { flex: none; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--muted); padding: 8px 13px; font-size: 14px; font-weight: 700; }
+.sections { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(82px, 1fr); gap: 5px; overflow: auto; scrollbar-width: thin; padding: 7px; margin-block: 8px 5px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: 0 4px 16px #15376212; }
+.sections button { min-width: 0; white-space: nowrap; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--muted); padding: 8px 10px; font-size: 14px; font-weight: 700; }
 .sections button:hover { color: var(--blue); background: var(--raised); }
 .sections button[aria-current] { background: #205bc5; border-color: #205bc5; color: #fff; }
 
@@ -71,8 +71,6 @@ body:not(.home-view) .site-top { min-height: clamp(235px, 29vw, 385px); }
 .hero h1 { margin: 0 0 12px; color: #f2f6fb; }
 .hero-wordmark { display: block; width: min(100%, clamp(340px, 57vw, 730px)); height: auto; }
 .hero-tagline { margin: 0; color: #e1ebf7; font-size: clamp(15px,1.5vw,18px); line-height: 1.55; }
-.hero-link { display: inline-flex; margin-top: 20px; background: #dbeaff; color: #101e31; border-radius: 5px; padding: 10px 16px; font-size: 14px; font-weight: 800; }
-.hero-link:hover { background: #fff; text-decoration: none; }
 .photo-text { flex: none; color: #d1ddef; font: 600 14px/1.2 "Barlow Condensed", Arial, sans-serif; letter-spacing: .12em; text-align: right; }
 .stadium-address { display: block; margin-top: 5px; color: #bccde1; font: 400 12px/1.3 "Noto Sans KR", Arial, sans-serif; letter-spacing: 0; }
 
@@ -311,3 +309,13 @@ body:not(.home-view) .site-top { min-height: clamp(235px, 29vw, 385px); }
   .history-chapter, .history-chapter:nth-child(even) { grid-template-columns: minmax(0,1fr); gap: 12px; }
   .history-chapter:nth-child(even) .history-figures { grid-column: auto; grid-row: auto; }
 }
+
+.ground-grid,.source-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+.ground-card,.source-card { background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+.ground-card h3,.source-card h3 { margin: 0 0 8px; }
+.ground-card p { line-height: 1.6; }
+.ground-card .history-figure img { aspect-ratio: 16 / 10; object-fit: cover; }
+.ground-card .heritage-links { margin-bottom: 0; }
+.source-card ul { padding: 0; margin: 0; list-style: none; }
+.source-card li { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.source-card li a { color: var(--blue); font-weight: 700; }
