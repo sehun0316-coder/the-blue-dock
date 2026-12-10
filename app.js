@@ -376,6 +376,47 @@ const historyChapters = [
   ],['moyes','goodison','stadium','wiki']],
 ];
 
+const historyPhotos = {
+  '1878–1905': [
+    ['league-1891',559,365,'1891년, 첫 풋볼 리그 우승을 차지한 에버튼 선수단','Everton_fc_1891.jpg','작자 미상',''],
+  ],
+  '1906–1939': [
+    ['fa-cup-1906',750,422,'1906년, 첫 FA컵 우승을 차지한 에버튼 선수단','Everton_fa_cup_1906.jpg','작자 미상',''],
+  ],
+  '1946–1960': [
+    ['liverpool-1946',887,780,'1946년 리버풀 도심 항공사진. 전후 에버튼이 재건을 시작한 도시의 모습이에요.','Liverpool,_1946.png','Britain from Above · 작자 미상',''],
+  ],
+  '1961–1980': [
+    ['alan-ball-1972',1000,780,'1972년 Alan Ball과 Bertie Mee. 에버튼의 ‘Holy Trinity’에서 활약한 Ball이 아스널로 이적한 뒤의 사진이에요.','Alan_Ball_and_Bertie_Mee.png','Rob Mieremet / Anefo · Nationaal Archief','by-sa/3.0/nl'],
+  ],
+  '1981–1987': [
+    ['fa-cup-medals',527,780,'1984년 우승 메달이 포함된 에버튼의 FA컵 메달 컬렉션. 2004년 촬영.','Everton_fa_cup_winner_medals.JPG','Dr. David France','by-sa/3.0'],
+  ],
+  '1988–2001': [
+    ['duncan-ferguson-1994',336,439,'1994년 Rangers 시절의 Duncan Ferguson. 에버튼에 합류하기 전 모습이에요.','Duncan_Ferguson_1994.png','Seasider53','by-sa/4.0'],
+    ['fa-cup-final-1995',534,738,'1995년 FA컵 결승의 에버튼과 Manchester United 선발 배치도. 2009년 제작.','Everton_vs_Man_Utd_1995-05-20.svg','PeeJay','by-sa/4.0'],
+  ],
+  '2002–2013': [
+    ['derby-2006',1040,780,'2006년 머지사이드 더비. Everton과 Liverpool 선수들이 공중볼을 다투는 모습이에요.','Merseyside_derby.jpg','Nigel Wilson','by/2.0'],
+  ],
+  '2013–2025': [
+    ['goodison-2024',1050,591,'2024년 4월 21일, 옛 홈구장 Goodison Park에서 열린 Nottingham Forest전.','GoodisonApril2024.jpg','Biloblue','by-sa/4.0'],
+    ['hill-dickinson-2025',1024,768,'2025년 10월 5일 리버풀 워터프런트에서 본 Hill Dickinson Stadium.','Hill_Dickinson_Stadium,_Liverpool_Waterfront_-_geograph.org.uk_-_8170881.jpg','David Dixon · Geograph Britain and Ireland','by-sa/2.0'],
+  ],
+};
+
+function historyFigure([file,width,height,caption,source,credit,licence]) {
+  const label = licence ? 'CC '+licence.toUpperCase().replace('/', ' ') : '퍼블릭 도메인';
+  return `<figure class="history-figure${height>width?' portrait-format':''}">
+    <img src="./history/${esc(file)}.webp" width="${width}" height="${height}" alt="" loading="lazy" decoding="async">
+    <figcaption>${esc(caption)}<small>
+      ${external('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(source),'원본 · Wikimedia Commons')}
+      <span>${esc(credit)}</span>
+      ${licence ? external('https://creativecommons.org/licenses/'+licence+'/',esc(label)) : esc(label)}
+    </small></figcaption>
+  </figure>`;
+}
+
 const trophyPoints = [
   ...leagueTitles.map((season,index)=>[Number(season.slice(0,4))+1,season,'1부 리그 우승',`에버튼의 통산 ${index+1}번째 잉글랜드 1부 리그 우승이에요.`,'honours']),
   ...faTitles.map((season,index)=>[Number(season.slice(0,4))+1,season,'FA컵 우승',`에버튼의 통산 ${index+1}번째 FA컵 우승이에요.`,'fa']),
@@ -408,10 +449,17 @@ function historyPage() {
       <div class="heritage-links">${heritageLinks(['honours','fa','kendall'])}</div>
     </section>
     <section class="panel"><div class="panel-heading"><h2>시대별로 읽는 에버튼</h2></div>
-      <div class="history-chapters">${historyChapters.map(([years,title,paragraphs,keys])=>`<article class="history-chapter">
-        <p class="history-year">${esc(years)}</p><h3>${esc(title)}</h3>
-        ${paragraphs.map(paragraph=>`<p>${esc(paragraph)}</p>`).join('')}
-        <div class="heritage-links">${heritageLinks(keys)}</div></article>`).join('')}</div>
+      <div class="history-chapters">${historyChapters.map(([years,title,paragraphs,keys])=>{
+        const photos = historyPhotos[years] || [];
+        return `<article class="history-chapter">
+          <div class="history-chapter-copy">
+            <p class="history-year">${esc(years)}</p><h3>${esc(title)}</h3>
+            ${paragraphs.map(paragraph=>`<p>${esc(paragraph)}</p>`).join('')}
+            <div class="heritage-links">${heritageLinks(keys)}</div>
+          </div>
+          ${photos.length?`<div class="history-figures${photos.length>1?' photo-pair':''}">${photos.map(historyFigure).join('')}</div>`:''}
+        </article>`;
+      }).join('')}</div>
     </section>
     <section class="panel"><div class="panel-heading"><h2>에버튼의 주요 사건</h2></div><ol class="milestone-list">${milestones.map(point=>`<li>${timelineDetail(point)}</li>`).join('')}</ol></section>
   </div>`;
