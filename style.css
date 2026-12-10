@@ -44,16 +44,16 @@ button { cursor: pointer; }
 .sections button[aria-current] { background: #205bc5; border-color: #205bc5; color: #fff; }
 
 /* The masthead, tabs and hero share one image on the home view. */
-body:has(.hero:not([hidden])) { background-color: var(--stadium-base); }
-body:has(.hero:not([hidden])) .footer { background: var(--stadium-base); border-color: #ffffff26; }
-body:has(.hero:not([hidden])) .footer-inner,
-body:has(.hero:not([hidden])) #content > .empty { color: #c0cfe4; }
-.site-top:has(.hero:not([hidden])) {
+body.home-view { background-color: var(--stadium-base); }
+body.home-view .footer { background: var(--stadium-base); border-color: #ffffff26; }
+body.home-view .footer-inner,
+body.home-view #content > .empty { color: #c0cfe4; }
+.home-view .site-top {
   position: relative;
   isolation: isolate;
   background: #152b47 url('./stadium.webp') center 47% / cover no-repeat;
 }
-.site-top:has(.hero:not([hidden]))::before {
+.home-view .site-top::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -63,9 +63,9 @@ body:has(.hero:not([hidden])) #content > .empty { color: #c0cfe4; }
     linear-gradient(0deg, var(--stadium-base) 1%, #101823ee 17%, #0d1c3449 56%, #12254319 78%),
     linear-gradient(90deg, #0d1728c7, #0d172855 37%, transparent 70%);
 }
-.site-top:has(.hero:not([hidden])) .masthead { background: transparent; border-color: #aecbf23d; }
-.site-top:has(.hero:not([hidden])) .brand, .site-top:has(.hero:not([hidden])) .update { color: #f4f8ff; }
-.site-top:has(.hero:not([hidden])) .brand b { color: #a8ccff; }
+.home-view .site-top .masthead { background: transparent; border-color: #aecbf23d; }
+.home-view .site-top .brand, .home-view .site-top .update { color: #f4f8ff; }
+.home-view .site-top .brand b { color: #a8ccff; }
 .hero { display: grid; align-items: end; min-height: clamp(390px, 50vw, 660px); }
 .hero-frame { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding-block: 36px 48px; }
 .hero-text { min-width: 0; }
@@ -174,7 +174,7 @@ body:has(.hero:not([hidden])) #content > .empty { color: #c0cfe4; }
   .layout, .secondary-grid, .fixture-grid, .pod-grid { grid-template-columns: 1fr; gap: 10px; }
   .match-rail { gap: 10px; }
   .hero { min-height: clamp(395px, 110vw, 510px); }
-  .site-top:has(.hero:not([hidden])) { background-position: 60% center; }
+  .home-view .site-top { background-position: 60% center; }
   .hero-frame { display: grid; gap: 16px; padding-block: 34px 24px; }
   .photo-text { text-align: left; font-size: 12px; }
   .matches { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }

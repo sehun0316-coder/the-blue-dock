@@ -308,6 +308,7 @@ function render() {
 function navigate(next) {
   if (!views.includes(next)) return;
   view = next;
+  document.body.classList.toggle('home-view', next === 'all');
   $('dispatch').hidden = next !== 'all';
   for (const button of document.querySelectorAll('[data-view]')) {
     if (button.dataset.view === next) button.setAttribute('aria-current','page');
